@@ -3,6 +3,7 @@
 	const label = document.getElementById('musicLabel');
 	const status = document.getElementById('musicStatus');
 	const video = document.getElementById('videoElement');
+	const videoModal = document.getElementById('videoPlayerModal');
 	const tracks = {
 		village: {
 			bpm: 100, wave: 'triangle',
@@ -27,11 +28,13 @@
 	let context, output, bus, timer;
 	let request = 0;
 	let active = 'off';
+	let manualChoice = false;
+	const defaultTrack = 'village';
 
 	function setVolume() {
 		if (!output) return;
-		const quiet = document.hidden || (video && !video.paused && !video.ended);
-		output.gain.setTargetAtTime(quiet ? 0 : 0.55, context.currentTime, 0.05);
+		const quiet = document.hidden || (videoModal?.classList.contains('active') && video && !video.paused && !video.ended);
+		output.gain.setTargetAtTime(quiet ? 0 : 1.8, context.currentTime, 0.05);
 	}
 
 	function note(midi, start, length, wave, volume) {
@@ -84,7 +87,7 @@
 		label.title = value === 'off' ? 'Chọn nhạc nền' : buttons.find(button => button.dataset.track === value).textContent;
 	}
 
-	async function select(value) {
+	async function select(value, automatic = false) {
 		const id = ++request;
 		status.textContent = '';
 		try {
@@ -107,14 +110,24 @@
 				}
 				reflect(value);
 			}
-			picker.open = false;
-			label.focus();
+			if (!automatic) {
+				picker.open = false;
+				label.focus();
+			}
 		} catch {
-			if (id === request) status.textContent = 'Không phát được nhạc trên trình duyệt này.';
+			if (id === request && !automatic) status.textContent = 'Không phát được nhạc trên trình duyệt này.';
 		}
 	}
 
-	buttons.forEach(button => button.addEventListener('click', () => select(button.dataset.track)));
+	buttons.forEach(button => button.addEventListener('click', () => {
+		manualChoice = true;
+		select(button.dataset.track);
+	}));
+	const unlock = event => {
+		if (!event.isTrusted || manualChoice || active !== 'off' || event.target.closest?.('[data-track]')) return;
+		select(defaultTrack, true);
+	};
+	['pointerup', 'click', 'keydown'].forEach(type => document.addEventListener(type, unlock, true));
 	document.addEventListener('click', event => {
 		if (!picker.contains(event.target)) picker.open = false;
 	});
@@ -128,4 +141,5 @@
 	document.addEventListener('visibilitychange', setVolume);
 	if (video) ['play', 'pause', 'ended', 'emptied', 'error'].forEach(type => video.addEventListener(type, setVolume));
 	reflect('off');
+	select(defaultTrack, true);
 })();
