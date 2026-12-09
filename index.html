@@ -134,7 +134,18 @@
 				<span class="gender-icon male" data-gender="male">MALE</span>
 			</button>
 		</div>
+		<details id="musicPicker">
+			<summary class="gender-btn" id="musicLabel">♫ Nhạc</summary>
+			<div class="music-options" role="group" aria-label="Chọn nhạc nền">
+				<button type="button" data-track="village" aria-pressed="false">Pixel Village</button>
+				<button type="button" data-track="sunset" aria-pressed="false">Sunset Save Point</button>
+				<button type="button" data-track="arcade" aria-pressed="false">Arcade Night</button>
+				<button type="button" data-track="off" aria-pressed="true">Tắt nhạc</button>
+				<span id="musicStatus" role="status"></span>
+			</div>
+		</details>
 	</div>
+	<script src="pixel-music.js" defer></script>
 
 	<!-- Fixed Screen UI Layer (Guaranteed Mobile Overlays) -->
 	<div id="fixed-ui-layer">

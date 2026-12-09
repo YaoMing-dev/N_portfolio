@@ -2639,6 +2639,70 @@ body.ie {
 	position: static;
 }
 
+#musicPicker {
+	position: relative;
+}
+
+#musicLabel {
+	box-sizing: border-box;
+	padding-inline: 12px;
+	white-space: nowrap;
+	list-style: none;
+}
+
+#musicLabel::-webkit-details-marker {
+	display: none;
+}
+
+#musicPicker[data-playing="true"] #musicLabel {
+	border-color: #86efac;
+	color: #bbf7d0;
+}
+
+#musicPicker .music-options {
+	position: absolute;
+	top: calc(100% + 8px);
+	right: 0;
+	width: 175px;
+	padding: 6px;
+	border: 1px solid #475569;
+	border-radius: 12px;
+	background: #0f172a;
+	box-shadow: 0 8px 22px #0008;
+	color: #fff;
+	font: 14px 'Pixelify Sans', sans-serif;
+}
+
+#musicPicker button {
+	display: block;
+	width: 100%;
+	padding: 8px;
+	border: 0;
+	border-radius: 7px;
+	background: transparent;
+	text-align: left;
+	font: inherit;
+	color: inherit;
+	cursor: pointer;
+}
+
+#musicPicker button:hover,
+#musicPicker button[aria-pressed="true"] {
+	background: #166534;
+}
+
+#musicLabel:focus-visible,
+#musicPicker button:focus-visible {
+	outline: 2px solid #86efac;
+	outline-offset: 2px;
+}
+
+#musicStatus:not(:empty) {
+	display: block;
+	padding: 6px 8px;
+	color: #fecaca;
+}
+
 .qr-btn-header {
 	background: rgba(15, 23, 42, 0.85);
 	backdrop-filter: blur(8px);
