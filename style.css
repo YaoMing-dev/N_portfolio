@@ -1135,6 +1135,16 @@ nav li.last a:hover {
 	overflow-y: auto;
 }
 
+@media (min-width: 769px) {
+	#lightbox:has(.inner.portfolio) {
+		width: 1080px;
+		max-width: 94vw;
+		height: auto;
+		max-height: 92vh;
+	}
+
+}
+
 #lightbox #closeLB {
 	position: absolute;
 	right: 20px;
@@ -1346,6 +1356,15 @@ nav li.last a:hover {
 	#lightbox .about article p:not(:last-child) {
 		margin-bottom: 8px;
 	}
+}
+
+#lightbox .about p.about-skills-title {
+	font-size: 22px;
+	line-height: 1.2;
+}
+
+#lightbox .about .about-skills-title strong {
+	color: #be185d;
 }
 
 /* ── PROJECT GALLERY MODAL STYLES ── */
@@ -1799,11 +1818,16 @@ nav li.last a:hover {
 #lightbox .portfolioBox,
 .open-project-gallery {
 	float: left;
-	width: 20%;
+	width: 33.3333%;
 	text-align: center;
 	position: relative;
 	z-index: 1;
 	cursor: pointer;
+	box-sizing: border-box;
+}
+
+#lightbox .portfolioBox:hover {
+	z-index: 30;
 }
 
 #lightbox .shelf {
@@ -1816,12 +1840,12 @@ nav li.last a:hover {
 }
 
 #lightbox .shelf.bottom {
-	top: 457px;
+	top: 492px;
 }
 
 #lightbox .portfolioBox .inner {
-	padding: 20px;
-	height: 210px;
+	padding: 20px 18px;
+	height: 245px;
 	transition: all 0.5s ease 0s;
 }
 
@@ -1844,6 +1868,20 @@ nav li.last a:hover {
 	transition: all 0.5s ease 0s;
 }
 
+#lightbox .portfolioBox .viroa-cover {
+	display: grid;
+	place-items: center;
+	padding: 0;
+	background: #0e5742;
+	cursor: pointer;
+}
+
+#lightbox .portfolioBox .viroa-cover img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
 #lightbox .portfolioBox .portfolioImg::after {
 	width: 100px;
 	height: 20px;
@@ -1864,13 +1902,17 @@ nav li.last a:hover {
 }
 
 #lightbox .portfolioBox p {
+	margin-top: 6px;
 	margin-bottom: 0;
-	font-size: 14px;
-	line-height: 18px;
+	font-size: 13px;
+	line-height: 1.5;
 	text-shadow: none;
 	opacity: 0;
-	padding: 5px;
-	border-radius: 3px;
+	padding: 6px 10px;
+	border-radius: 6px;
+	position: relative;
+	z-index: 31;
+	word-break: break-word;
 	transition: all 0.3s ease 0s;
 }
 
@@ -1881,7 +1923,9 @@ nav li.last a:hover {
 #lightbox .portfolioBox:hover .inner p {
 	text-shadow: 1px 1px 0 #000;	
 	opacity: 1;
-	background: rgba(0,0,0,0.4);
+	color: #ffffff;
+	background: rgba(15, 23, 42, 0.92);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
 }
 
 #lightbox .portfolioBox:hover .portfolioImg {
