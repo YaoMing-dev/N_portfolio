@@ -1299,6 +1299,55 @@ nav li.last a:hover {
 	margin-bottom: 0;
 }
 
+@media (min-width: 769px) {
+	#lightbox:has(.inner.about) {
+		width: 1200px;
+		max-width: 96vw;
+		height: auto;
+		max-height: 96vh;
+		max-height: 96dvh;
+	}
+
+	#lightbox .about {
+		min-height: 0;
+	}
+
+	#lightbox .about h2 {
+		padding: 14px 26px;
+	}
+
+	#lightbox .about-body {
+		min-height: 0;
+	}
+
+	#lightbox .about article {
+		flex: 0 0 66%;
+		max-width: 66%;
+		padding: 16px 26px;
+		overflow-y: visible;
+	}
+
+	#lightbox .about .about-img-wrap {
+		flex: 0 0 34%;
+		max-width: 34%;
+	}
+
+	#lightbox .about .about-img-wrap img {
+		position: absolute;
+		inset: 0;
+	}
+
+	#lightbox .about p {
+		margin-top: 0;
+		font-size: 15px;
+		line-height: 1.45;
+	}
+
+	#lightbox .about article p:not(:last-child) {
+		margin-bottom: 8px;
+	}
+}
+
 /* ── PROJECT GALLERY MODAL STYLES ── */
 #projectGalleryModal {
 	position: fixed;
